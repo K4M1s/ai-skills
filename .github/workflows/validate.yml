@@ -1,0 +1,21 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skills against the Agent Skills spec
+        run: python3 scripts/validate.py
+      - name: Check JSON manifests
+        run: for f in .claude-plugin/*.json; do python3 -m json.tool "$f" > /dev/null; done
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh skills/*/scripts/*.sh

@@ -1,0 +1,11 @@
+{
+  "name": "k4m1s-skills",
+  "owner": { "name": "K4M1s" },
+  "plugins": [
+    {
+      "name": "ai-skills",
+      "source": "./",
+      "description": "Portable agent skills for software development (Agent Skills / SKILL.md format)."
+    }
+  ]
+}
